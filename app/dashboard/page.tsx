@@ -1,0 +1,1 @@
+import { Nav } from '@/components/nav';import { Dashboard } from '@/components/dashboard';export default function DashboardPage(){return <main className="flex"><Nav/><div className="min-h-screen flex-1 p-6"><Dashboard/></div></main>}
