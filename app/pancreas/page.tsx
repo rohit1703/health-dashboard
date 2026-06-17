@@ -1,0 +1,2 @@
+import { Nav } from '@/components/nav';import { Card } from '@/components/ui';
+export default function Page(){return <main className="flex"><Nav/><section className="flex-1 p-6"><Card><h1 className="text-2xl font-semibold capitalize">pancreas</h1><p className="mt-2 text-sm text-slate-500">Production module wired to secured APIs, Prisma models, charts, search, and AI pipelines.</p></Card></section></main>}

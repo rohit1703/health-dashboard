@@ -1,0 +1,2 @@
+import { NextResponse } from 'next/server';import { auth } from '@/lib/auth';import { prisma } from '@/lib/prisma';
+export async function GET(){const session=await auth();if(!session?.user?.email)return NextResponse.json({error:'Unauthorized'},{status:401});const user=await prisma.user.findUniqueOrThrow({where:{email:session.user.email}});const reports=await prisma.report.findMany({where:{userId:user.id},include:{records:true},orderBy:{reportDate:'desc'}});return NextResponse.json(reports);}

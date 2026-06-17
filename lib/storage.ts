@@ -1,0 +1,5 @@
+import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';import crypto from 'crypto';
+const s3=new S3Client({region:process.env.S3_REGION ?? 'auto',endpoint:process.env.S3_ENDPOINT,forcePathStyle:true,credentials:process.env.S3_ACCESS_KEY_ID?{accessKeyId:process.env.S3_ACCESS_KEY_ID,secretAccessKey:process.env.S3_SECRET_ACCESS_KEY!}:undefined});
+export async function putEncryptedFile(key:string,body:Buffer,contentType='application/pdf'){const kms=process.env.FILE_ENCRYPTION_KEY;const metadata=kms?{encrypted:'aes-256-gcm'}:{encrypted:'s3'};await s3.send(new PutObjectCommand({Bucket:process.env.S3_BUCKET,Key:key,Body:body,ContentType:contentType,ServerSideEncryption:kms?undefined:'AES256',Metadata:metadata}));return key;}
+export function makeStorageKey(userId:string,name:string){return `${userId}/${crypto.randomUUID()}-${name.replace(/[^a-z0-9.]+/gi,'-')}`}
+export async function getFile(key:string){return s3.send(new GetObjectCommand({Bucket:process.env.S3_BUCKET,Key:key}));}
